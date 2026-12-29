@@ -1,19 +1,20 @@
 import { useTranslation } from "react-i18next";
+import useApi from "../useApi";
 import Samples from "./Samples";
-import { samples } from "../data";
 
 export default function Dashboard() {
   const { t } = useTranslation();
+  const { data } = useApi("/api/stats");
   return (
     <>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-(--space-3)">
-        {["received", "compliant", "nonCompliant"].map((s) => (
-          <div key={s} className="bg-card border border-border rounded-(--radius) p-(--space-2)">
-            {t(s)}<p className="text-3xl font-bold">{samples.filter((x) => x.status === s).length}</p>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-(--space-3)">
+        {["samplesToday", "pending", "compliant", "outOfSpec"].map((key) => (
+          <div key={key} className="bg-card border border-border rounded-(--radius) p-(--space-2)">
+            {t(key)}<p className="text-3xl font-bold">{data?.[key] ?? "-"}</p>
           </div>
         ))}
       </div>
-      <Samples />
+      <Samples limit={10} />
     </>
   );
 }

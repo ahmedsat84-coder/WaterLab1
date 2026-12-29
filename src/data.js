@@ -9,10 +9,8 @@ export const parameters = [
   { id: "turbidity", min: 0, max: 5, value: 1 },
   { id: "ph", min: 6.5, max: 8.5, value: 8.8 },
   { id: "tds", min: 0, max: 600, value: 300 },
-  { id: "conduactity", min: 0, max: 2000, value: 500 },
 ];
 export const users = [
-  { name: "Ahmed", role: "manager",password:"password" },
+  { name: "Ahmed", role: "manager" },
   { name: "Said", role: "analyst" },
-  { name: "Sara", role: "analyst" },
 ];

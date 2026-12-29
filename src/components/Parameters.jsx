@@ -1,8 +1,12 @@
 import { useTranslation } from "react-i18next";
+import useApi from "../useApi";
 import Table from "./Table";
-import { parameters } from "../data";
 
 export default function Parameters() {
   const { t } = useTranslation();
-  return <Table head={["parameter", "range","out"]} rows={parameters.map((p) => [t(p.id), <bdi dir="ltr">{p.min} - {p.max}</bdi>])} />;
+  const { data, error } = useApi("/api/parameters");
+  if (error) return <p role="alert">{t("serverError")}</p>;
+  if (!data) return <p>{t("loading")}</p>;
+  const rows = data.map((p) => [p.name, p.unit, <bdi dir="ltr">{p.minLimit} - {p.maxLimit}</bdi>, t(p.isMandatory ? "yes" : "no")]);
+  return <Table head={["parameter", "unit", "range", "mandatory"]} rows={rows} />;
 }
