@@ -55,5 +55,9 @@
   "NonCompliant": "Non-compliant",
   "Approved": "Approved",
   "Completed": "Completed",
-  "Rejected": "Rejected"
+  "Rejected": "Rejected",
+  "receivedBy": "Received by",
+  "saved": "Saved",
+  "saveError": "Could not save. Approval needs all mandatory tests to be compliant.",
+  "approve": "Approve"
 }

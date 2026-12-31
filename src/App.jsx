@@ -32,15 +32,18 @@ export default function App() {
 
   if (checking) return null;
 
+  // Show only the pages this role may open (the server checks the role again)
+  const allowed = pages.filter((p) => !p.roles || p.roles.includes(user?.role));
+
   return (
     <div className="min-h-screen flex flex-col">
       <Header loggedIn={!!user} userName={user?.name} onLogout={logout} onMenu={() => setOpen(!open)} />
       {user ? (
         <div className="flex flex-1 flex-col md:flex-row">
-          <Sidebar links={pages} open={open} onSelect={() => setOpen(false)} />
+          <Sidebar links={allowed} open={open} onSelect={() => setOpen(false)} />
           <main className="flex-1 p-(--space-3) overflow-x-auto">
             <Routes>
-              {pages.map(({ to, component: Page }) => <Route key={to} path={to} element={<Page />} />)}
+              {allowed.map(({ to, component: Page }) => <Route key={to} path={to} element={<Page user={user} />} />)}
             </Routes>
           </main>
         </div>

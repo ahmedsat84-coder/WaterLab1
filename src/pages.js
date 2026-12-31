@@ -13,6 +13,6 @@ export const pages = [
   { label: "register", icon: CirclePlus, component: Register, to: "/register" },
   { label: "labTests", icon: FlaskConical, component: LabTests, to: "/lab-tests" },
   { label: "reports", icon: FileText, component: Reports, to: "/reports" },
-  { label: "users", icon: UsersIcon, component: Users, to: "/users" },
+  { label: "users", icon: UsersIcon, component: Users, to: "/users", roles: ["LabManager"] },
   { label: "parameters", icon: List, component: Parameters, to: "/parameters" },
 ];
