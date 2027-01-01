@@ -9,6 +9,7 @@ export default function Register() {
   const people = useApi("/api/people");
   const parameters = useApi("/api/parameters");
   const [error, setError] = useState(false);
+  if (people.error || parameters.error) return <p role="alert">{t("serverError")}</p>;
   if (!people.data || !parameters.data) return <p>{t("loading")}</p>;
 
   async function submit(e) {
